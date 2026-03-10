@@ -1,0 +1,34 @@
+- name: Configurar servidores Ubuntu con Ansible
+  hosts: servidores
+  become: true
+  tasks:
+    - name: Actualizar cache de APT
+      apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Crear usuario itla
+      user:
+        name: itla
+        state: present
+        create_home: true
+        shell: /bin/bash
+
+    - name: Crear carpeta /app
+      file:
+        path: /app
+        state: directory
+        mode: "0755"
+
+    - name: Crear archivo /app/hola.txt
+      copy:
+        dest: /app/hola.txt
+        content: "Hola desde Ansible\n"
+        mode: "0644"
+
+    - name: Instalar cowsay y htop
+      apt:
+        name:
+          - cowsay
+          - htop
+        state: present
